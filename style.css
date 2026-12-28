@@ -44,3 +44,7 @@ dialog::backdrop{background:#001720ba;backdrop-filter:blur(6px)}body:has(dialog[
 @media(max-width:390px){header .white span,#tabs svg{display:none}.edge small{font-size:9px}.dock{width:94%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body:has(dialog[open])>*:not(dialog),.bar,dialog button{display:none}dialog[open]{position:static;max-height:none;width:100%}}
+@media(min-width:761px) and (max-width:1000px){.sea{object-fit:fill;height:min(65%,63vw);top:50%;transform-origin:center;translate:0 -50%}#finder .cta{padding-inline:14px;gap:6px}#finder input,#finder select{font-size:15px}}
+@media(max-width:760px){h1{font-size:min(15vw,8svh,68px)}.sea{width:110%;left:-7%;height:min(34%,69vw);top:42%;translate:0 -50%}#swap{background:white}#finder .line{grid-column:1/-1}#tabs button{white-space:nowrap}}
+@media(max-width:360px){header .white{padding:0 8px;font-size:11px;white-space:nowrap}.brand{font-size:21px}.brand img{width:26px}#menu{width:32px}#tabs button{font-size:12px}}
+@media(max-height:800px) and (min-width:1001px){.dock{bottom:7.6%}.headline{top:103px}h1{font-size:min(9vw,13vh)}}

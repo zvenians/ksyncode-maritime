@@ -43,6 +43,7 @@ function routes(){
 $('port').innerHTML=opts(ports,0);$('port').onchange=routes;routes()
 function schedule(a,b,d=today()){
  let offset=(a*2+b+7-(new Date(d+'T00:00Z').getUTCDay()))%7+1
+ if(offset===1&&d===today()&&+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Makassar"}).format(new Date())>=16)offset+=7
  show(ports[a]+' → '+ports[b],'<p>'+names[a]+' ke '+names[b]+' · '+days(a,b)+' hari di laut. Semua waktu dalam WITA.</p>'+[0,7,14].map(n=>{
  let x=n+offset,v=(a+b)%2?0:3
  return `<article><b>${vessels[v][0]} · ${date(d,x)}</b><p>Batas masuk terminal ${date(d,x-1)}, 16.00<br>Berangkat 10.00 · Tiba ${date(d,x+days(a,b))}, 10.00</p>${btn('Pilih keberangkatan ↗',"quote(0,"+a+","+b+",'"+d+"',"+x+","+v+")")}</article>`
@@ -59,7 +60,7 @@ function tab(i){
  $('b').onchange=()=>{if(+$('b').value===origin)$('a').value=origin=dest;dest=+$('b').value}
  if(!i)$('d').onchange=()=>ready=$('d').value
  }
- $('finder').onsubmit=e=>{e.preventDefault();if(!i)schedule(origin,dest,ready);else if(i===1)track($('ref').value.trim().toUpperCase());else quote(+$('kind').value,origin,dest)}
+ $('finder').onsubmit=e=>{e.preventDefault();if(!i)schedule(origin,dest,$('d').value);else if(i===1)track($('ref').value.trim().toUpperCase());else quote(+$('kind').value,origin,dest)}
 }
 tab(0)
 const number=(name,id,value=1,min=1,step=1)=>'<label>'+name+'<input type="number" required id="'+id+'" value="'+value+'" min="'+min+'" max="100000" step="'+step+'"></label>'
