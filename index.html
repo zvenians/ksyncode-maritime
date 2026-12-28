@@ -1,0 +1,15 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ksyncode Maritime | Kargo antarpulau Indonesia</title><meta name="description" content="Demo pelayaran Indonesia. Cari jadwal kapal, lacak peti kemas dan susun estimasi biaya pengiriman antarpulau."><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="preload" href="700.woff" as="font" crossorigin></head>
+<body><main><div class="hero" id="awal"><img class="sea" src="laut.webp" alt="Kapal peti kemas melintasi laut dilihat dari udara" fetchpriority="high">
+<header><a class="brand" href="#awal"><img src="logo.svg" alt="">ksyncode</a>
+<nav><a href="#jasa">Layanan</a><a href="#rute">Rute</a><a href="#armada">Armada</a><button onclick="about()">Perusahaan</button><button onclick="helpDesk()">Bantuan</button></nav>
+<button class="white" onclick="quote()">Minta penawaran <span>↗</span></button><button id="menu" aria-label="Buka navigasi" onclick="openMenu()">☰</button></header>
+<div class="headline"><small>Pelayaran & logistik Indonesia</small><h1>Kargo antarpulau<span>.</span></h1></div>
+<div class="dock"><div id="tabs"></div><form id="finder"></form></div>
+<div class="edge"><a href="#jasa">↓ &nbsp; Jelajahi layanan</a><small>Balikpapan &nbsp; / &nbsp; <time></time> WITA</small></div></div>
+<section id="jasa"><small>01 &nbsp; / &nbsp; Layanan</small><h2>Apa yang Anda kirim?</h2><div class="split"><div id="services"></div><div id="detail"></div></div></section>
+<aside><h3>Belum tahu ukuran peti kemas?</h3><button class="white" onclick="calc()">Hitung volume kargo <span>↗</span></button></aside>
+<section id="rute"><small>02 &nbsp; / &nbsp; Jaringan pelabuhan · Simulasi</small><h2>Jalur pelayaran</h2><div class="split"><div><label>Berangkat dari<select id="port"></select></label><h3 id="terminal"></h3><p>Pilih kota tujuan untuk melihat tiga keberangkatan berikutnya, batas penerimaan kargo, dan perkiraan waktu tiba.</p><button class="line" onclick="helpDesk()">Panduan sebelum berangkat ↗</button></div><div id="routes"></div></div></section>
+<section id="armada"><small>03 &nbsp; / &nbsp; Armada simulasi</small><div id="fleet"></div></section>
+</main><footer><a class="brand" href="#awal"><img src="logo.svg" alt="">ksyncode</a><button onclick="about()">Tentang kami</button><button onclick="helpDesk()">Pusat bantuan</button><button onclick="historyList()">Pengiriman saya</button><a href="#awal">Kembali ke atas ↑</a><p>Proyek portofolio ksyncode. Armada, tarif, pelacakan dan jadwal merupakan simulasi. Tidak menerima pengiriman sungguhan.</p></footer>
+<dialog aria-labelledby="title"><div class="bar"><small>ksyncode &nbsp; / &nbsp; Demo</small><button onclick="modal.close()" aria-label="Tutup">×</button></div><div id="body"></div></dialog>
+<script src="app.js"></script></body></html>
